@@ -19,11 +19,11 @@ Open `index.html` in a browser to view it.
 | 4 shop photos | "Inside Our Shop" gallery |
 | Shop equipment, lifting capacity, testing | "What our shop handles" list (marked "Confirm with client") |
 | 8 manufacturer logos | "Brands We Sell, Service & Repair" band |
-| "See Details" link targets | Service cards (all point to the quote form for now) |
+| "Confirm with client" items (turnaround, on-site repair, testing, warranty, parts lead time, assembly examples) | Service card detail panels |
 | Quote form | Connect to the existing Gravity Forms **Request A Quote** form (ID 2) |
 
 ## Building it in Elementor
-Each `<section>` maps to one Elementor section. The service cards map to Icon Box widgets in a 4-column inner section, and the shop gallery maps to an Image Gallery or Image Carousel widget. Add **Shop & Services** to the main menu between Pump Types and Blog.
+Each `<section>` maps to one Elementor section. The service cards map to Icon Box widgets in a 4-column inner section. Each card's **See Details** button opens a full-width detail panel below that card's row, one panel at a time; in Elementor, build this with the Tabs widget styled as cards, or with an Accordion directly under the card row. The quote button in each panel preselects the matching "I need" option in the form. Also, the shop gallery maps to an Image Gallery or Image Carousel widget. Add **Shop & Services** to the main menu between Pump Types and Blog.
 
 ## Open questions for the client
 - What's in the shop? We need equipment (lathes, cranes, balancing, test stand), lifting capacity, and shop photos.

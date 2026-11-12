@@ -108,6 +108,27 @@
   .svc svg { width: 58px; height: 58px; stroke: var(--blue); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .svc h3 { font-size: 19px; color: var(--navy); font-weight: 600; }
   .svc p { color: var(--muted); font-size: 16px; flex: 1; }
+  .svc.is-open { border-color: var(--blue); box-shadow: inset 0 -4px 0 var(--blue); }
+  .svc .btn-line .chev { display: inline-block; transition: transform .15s; }
+  .svc .btn-line[aria-expanded="true"] { background: var(--blue); color: #fff; }
+  .svc .btn-line[aria-expanded="true"] .chev { transform: rotate(180deg); }
+
+  /* Expanding service detail: a full-width row under the card's row. grid-auto-flow: dense lets the
+     remaining cards backfill the row above, so the panel lands right below its card at 4, 2 or 1 columns. */
+  .services { grid-auto-flow: dense; }
+  .svc-detail { grid-column: 1 / -1; background: var(--white); border: 1px solid var(--blue); border-top: 4px solid var(--blue); padding: 30px 32px; display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 28px 36px; }
+  .svc-detail[hidden] { display: none; }
+  .svc-detail > * { min-width: 0; }
+  .svc-detail h3 { font-size: 22px; color: var(--navy); font-weight: 700; }
+  .svc-detail h4 { font: 600 12px var(--font-display); color: var(--blue); text-transform: uppercase; letter-spacing: .14em; margin: 0 0 12px; }
+  .svc-detail p { color: var(--muted); margin-top: 10px; }
+  .svc-detail .actions { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-top: 22px; }
+  .svc-detail ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 15px; font-weight: 500; }
+  .svc-detail li { position: relative; padding-left: 20px; }
+  .svc-detail li::before { content: ""; position: absolute; left: 0; top: .5em; width: 8px; height: 8px; background: var(--blue); }
+  .svc-detail .confirm { border: 2px dashed var(--blue); padding: 16px 18px; align-self: start; }
+  .svc-detail .confirm ul { font-weight: 400; color: var(--muted); font-style: italic; }
+  .svc-detail .confirm li::before { background: none; border: 2px dashed var(--blue); width: 4px; height: 4px; }
 
   /* Inside our shop (Anchor's shop gallery + capabilities list) */
   .inshop { display: grid; grid-template-columns: .95fr 1.05fr; gap: 48px; align-items: center; }
@@ -186,7 +207,8 @@
   }
   @media (max-width: 860px) {
     header.site .btn-cta { display: none; }
-    .intro, .closing, .inshop { grid-template-columns: 1fr; }
+    .intro, .closing, .inshop, .svc-detail { grid-template-columns: 1fr; }
+    .svc-detail { padding: 24px 20px; }
     footer .wrap { grid-template-columns: 1fr; }
     .topbar .wrap { justify-content: flex-start; }
   }
@@ -267,26 +289,125 @@
         <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M40 8a12 12 0 0 0-11 16L10 43a5 5 0 0 0 7 7l19-19a12 12 0 0 0 16-11l-7 4-6-2-2-6 7-4a12 12 0 0 0-4-4z"/></svg>
         <h3>Pump Repair</h3>
         <p>From clogged inlet valves and damaged impellers to faulty pressure switches, we diagnose the problem and repair or replace faulty components to minimize work stoppages.</p>
-        <a href="#quote" class="btn btn-line">See Details →</a>
+        <button type="button" class="btn btn-line" id="t-repair" aria-expanded="false" aria-controls="d-repair">See Details <span class="chev" aria-hidden="true">▾</span></button>
       </article>
+      <div class="svc-detail" id="d-repair" role="region" aria-labelledby="t-repair" hidden>
+        <div>
+          <h3>Pump Repair</h3>
+          <p>Our repair shop takes in damaged pumps and faulty components. We diagnose the problem, then repair or replace what's needed to get your pump system back up and running.</p>
+          <div class="actions"><a href="#quote" class="btn btn-cta" data-type="Pump repair">Request a Repair Quote</a></div>
+        </div>
+        <div>
+          <h4>What we repair</h4>
+          <ul>
+            <li>Clogged inlet valves</li>
+            <li>Damaged impellers</li>
+            <li>Faulty pressure switches</li>
+            <li>Major and minor components</li>
+            <li>Pumps from the brands we carry</li>
+          </ul>
+        </div>
+        <div class="confirm">
+          <h4>Confirm with client</h4>
+          <ul>
+            <li>Typical turnaround time</li>
+            <li>On-site repair at the customer's facility, or shop only</li>
+            <li>Testing after repair</li>
+            <li>Repair warranty terms</li>
+          </ul>
+        </div>
+      </div>
       <article class="svc">
         <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="9"/><path d="M32 6v8M32 50v8M6 32h8M50 32h8M13.6 13.6l5.7 5.7M44.7 44.7l5.7 5.7M13.6 50.4l5.7-5.7M44.7 19.3l5.7-5.7"/><circle cx="32" cy="32" r="18"/></svg>
         <h3>Replacement Parts</h3>
         <p>Genuine parts for the brands we carry, including ARO, Deming, Gorman-Rupp, Blackmer, Wanner Hydra-Cell, and Dean, shipped from our storage facilities to you.</p>
-        <a href="#quote" class="btn btn-line">See Details →</a>
+        <button type="button" class="btn btn-line" id="t-parts" aria-expanded="false" aria-controls="d-parts">See Details <span class="chev" aria-hidden="true">▾</span></button>
       </article>
+      <div class="svc-detail" id="d-parts" role="region" aria-labelledby="t-parts" hidden>
+        <div>
+          <h3>Replacement Parts</h3>
+          <p>We stock genuine parts for the brands we carry and ship them from our storage facilities, to customers in PA, DE, MD and NJ and anywhere in the country.</p>
+          <p>Include your pump make and model with your request so we can match the right part.</p>
+          <div class="actions"><a href="#quote" class="btn btn-cta" data-type="Replacement parts">Request a Parts Quote</a></div>
+        </div>
+        <div>
+          <h4>Brands we carry parts for</h4>
+          <ul>
+            <li>Ingersoll Rand / ARO</li>
+            <li>Crane / Deming</li>
+            <li>Gorman-Rupp</li>
+            <li>Blackmer</li>
+            <li>Wanner Hydra-Cell</li>
+            <li>Dean Pump</li>
+          </ul>
+          <div class="actions"><a href="https://www.fitzmyer.com/pump-manufacturers/" class="btn btn-line">See All Manufacturers →</a></div>
+        </div>
+        <div class="confirm">
+          <h4>Confirm with client</h4>
+          <ul>
+            <li>Whether parts are in stock or ordered from the manufacturer</li>
+            <li>Typical lead time for parts</li>
+          </ul>
+        </div>
+      </div>
       <article class="svc">
         <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="22" width="30" height="22" rx="2"/><path d="M38 28h10l8 8v8H38M16 44v6M30 44v6M8 32h30"/><circle cx="46" cy="48" r="4"/><circle cx="18" cy="52" r="0.5"/></svg>
         <h3>New Pump Sales</h3>
         <p>Centrifugal, self-priming, positive displacement, and air-operated pumps from the best brands in the industry, with expert help choosing the right fit.</p>
-        <a href="https://www.fitzmyer.com/pump-types/" class="btn btn-line">View Pump Types →</a>
+        <button type="button" class="btn btn-line" id="t-sales" aria-expanded="false" aria-controls="d-sales">See Details <span class="chev" aria-hidden="true">▾</span></button>
       </article>
+      <div class="svc-detail" id="d-sales" role="region" aria-labelledby="t-sales" hidden>
+        <div>
+          <h3>New Pump Sales</h3>
+          <p>A suite of pumps for industrial, commercial and municipal use, from the best brands in the industry. Tell us your application and we'll help you choose the right fit.</p>
+          <div class="actions"><a href="#quote" class="btn btn-cta" data-type="New pump">Request a Pump Quote</a></div>
+        </div>
+        <div>
+          <h4>Pump types</h4>
+          <ul>
+            <li>Centrifugal</li>
+            <li>Self-priming</li>
+            <li>Positive displacement</li>
+            <li>Air-operated</li>
+            <li>Sump, sanitary, rotary and high-pressure</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Learn more</h4>
+          <ul>
+            <li><a href="https://www.fitzmyer.com/pump-types/">Pump Types</a></li>
+            <li><a href="https://www.fitzmyer.com/pump-manufacturers/">Pump Manufacturers</a></li>
+          </ul>
+        </div>
+      </div>
       <article class="svc">
         <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 50h44M14 50V30h12v20M26 38h12v12M38 22h12v28M20 30V18M44 22V10"/><circle cx="20" cy="15" r="3"/><circle cx="44" cy="8" r="2"/></svg>
         <h3>Custom Assemblies</h3>
         <p>Our service team fabricates custom pump assemblies, with quick response times and specialists who put safety first.</p>
-        <a href="#quote" class="btn btn-line">See Details →</a>
+        <button type="button" class="btn btn-line" id="t-assembly" aria-expanded="false" aria-controls="d-assembly">See Details <span class="chev" aria-hidden="true">▾</span></button>
       </article>
+      <div class="svc-detail" id="d-assembly" role="region" aria-labelledby="t-assembly" hidden>
+        <div>
+          <h3>Custom Assemblies</h3>
+          <p>Our service team fabricates custom pump assemblies for industrial, municipal and commercial organizations, with quick response times and specialists who put safety first.</p>
+          <div class="actions"><a href="#quote" class="btn btn-cta" data-type="Custom assembly">Request an Assembly Quote</a></div>
+        </div>
+        <div>
+          <h4>What to send us</h4>
+          <ul>
+            <li>Your application and what the pump will move</li>
+            <li>Preferred pump make and model, if you have one</li>
+            <li>Quantity and timeline</li>
+          </ul>
+        </div>
+        <div class="confirm">
+          <h4>Confirm with client</h4>
+          <ul>
+            <li>Examples of assemblies they build</li>
+            <li>One or two project photos</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -432,6 +553,32 @@
     const open = nav.classList.toggle('open');
     toggle.setAttribute('aria-expanded', open);
   });
+
+  // Service cards: one detail panel open at a time
+  const toggles = document.querySelectorAll('.svc [aria-controls]');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function setOpen(btn, open) {
+    const panel = document.getElementById(btn.getAttribute('aria-controls'));
+    panel.hidden = !open;
+    btn.setAttribute('aria-expanded', open);
+    btn.firstChild.textContent = open ? 'Hide Details ' : 'See Details ';
+    btn.closest('.svc').classList.toggle('is-open', open);
+    return panel;
+  }
+  toggles.forEach(btn => btn.addEventListener('click', () => {
+    const opening = btn.getAttribute('aria-expanded') !== 'true';
+    toggles.forEach(other => { if (other !== btn) setOpen(other, false); });
+    const panel = setOpen(btn, opening);
+    if (opening) panel.scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
+  }));
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    toggles.forEach(btn => { if (btn.getAttribute('aria-expanded') === 'true') { setOpen(btn, false); btn.focus(); } });
+  });
+  // Panel quote buttons preselect the matching "I need" option
+  document.querySelectorAll('[data-type]').forEach(a => a.addEventListener('click', () => {
+    document.getElementById('q-type').value = a.dataset.type;
+  }));
 
   // Mockup form: no real submission
   const form = document.getElementById('quote-form');
