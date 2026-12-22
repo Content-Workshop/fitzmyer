@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fitzmyer Homepage &amp; Lift Station Mockups</title>
+<!--
+  CONCEPT MOCKUPS for fitzmyer.com (WordPress / Elementor), from the 12/22/2026 call with Stephen Fitzmyer Jr.
+  Three views, switched by the review bar (or the URL hash):
+    #home-side     Homepage, Gorman-Rupp spotlight and Industries Served side by side
+    #home-stacked  Homepage, the same two blocks stacked
+    #lift-station  New "Industrial Lift Station" page (Pump Types dropdown)
+  Lift station copy: client's Word draft "GR Lift Station - Pump Manufacturers Draft 1". Industries: client's "Industries Served" sheet.
+  Unchanged homepage sections keep the live site's headings; sections below the change are shown as stubs.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap">
+<style>
+  /* Layout: live homepage order with the About Us block swapped for two rectangles (layout switchable),
+     plus a long-form product page in the Shop & Services mockup's visual language. Single light theme, matching the client site. */
+  :root {
+    /* Fitzmyer Elementor globals */
+    --navy: #012C64;
+    --blue: #117DC2;
+    --accent: #2987C5;
+    --ink: #333333;
+    --muted: #56606f;
+    --line: #d6deea;
+    --wash: #F3F6FF;
+    --white: #FFFFFF;
+    /* From the client's Industries Served sheet */
+    --teal: #4CCBB9;
+    /* Review-only annotations (not part of the design) */
+    --note-bg: #fff4d6; --note-ink: #5a4300; --note-line: #e3c56e;
+    --font-display: "Montserrat", Arial, sans-serif;
+    --font-body: "Roboto", "Segoe UI", Arial, sans-serif;
+    --wrap: 1180px;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--white); }
+  body { margin: 0; background: var(--white); color: var(--ink); font: 400 16px/1.65 var(--font-body); }
+  img { max-width: 100%; display: block; }
+  a { color: var(--blue); }
+  h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.2; margin: 0; text-wrap: balance; color: var(--navy); }
+  p { margin: 0; }
+  ul { margin: 0; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .eyebrow { font: 600 12px var(--font-display); color: var(--blue); text-transform: uppercase; letter-spacing: .16em; }
+
+  /* Review bar (mockup only) */
+  .review { background: var(--note-bg); color: var(--note-ink); border-bottom: 1px solid var(--note-line); font-size: 14px; }
+  .review .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding-block: 10px; }
+  .review p { flex: 1 1 260px; font-weight: 500; }
+  .views { display: flex; flex-wrap: wrap; gap: 6px; }
+  .views a { font: 600 13px var(--font-display); color: var(--note-ink); text-decoration: none; border: 1px solid var(--note-line); background: var(--white); padding: 6px 12px; border-radius: 3px; white-space: nowrap; }
+  .views a[aria-current="page"] { background: var(--note-ink); border-color: var(--note-ink); color: var(--white); }
+  .review label { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+  .chg { display: inline-flex; align-items: center; gap: 6px; background: var(--note-bg); color: var(--note-ink); border: 1px solid var(--note-line); font: 600 12px/1.4 var(--font-body); padding: 4px 10px; border-radius: 3px; text-transform: none; letter-spacing: 0; }
+  .chg b { text-transform: uppercase; letter-spacing: .06em; font-size: 11px; }
+  .notes-off .chg, .notes-off .stub-note { display: none !important; }
+  .chg-row { margin-bottom: 14px; }
+
+  /* Top bar + header (match live site) */
+  .topbar { background: var(--navy); color: #d6e2ef; font-size: 14px; }
+  .topbar .wrap { display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: flex-end; padding-block: 7px; }
+  .topbar a { color: var(--white); text-decoration: none; }
+  header.site { background: var(--white); border-bottom: 1px solid var(--line); position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; }
+  header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; position: relative; }
+  .wordmark { display: inline-grid; justify-items: start; line-height: 1; color: var(--navy); text-decoration: none; font-family: var(--font-display); }
+  .wordmark .sm { font-weight: 700; font-size: 11px; letter-spacing: .04em; }
+  .wordmark .lg { font-weight: 800; font-size: 31px; letter-spacing: -.01em; transform: scaleY(1.08); margin: 1px 0; }
+  .wordmark .sm.r { justify-self: end; }
+  footer .wordmark { color: var(--white); }
+  nav.main > ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0; padding: 0; }
+  nav.main a { color: var(--navy); text-decoration: none; font: 600 13px var(--font-display); text-transform: uppercase; letter-spacing: .02em; padding: 6px 0; white-space: nowrap; border-bottom: 2px solid transparent; }
+  nav.main > ul > li > a:hover, nav.main a[aria-current="page"] { border-color: var(--blue); color: var(--blue); }
+  .has-sub { position: relative; }
+  .has-sub > a::after { content: " ▾"; font-size: 10px; }
+  .sub { list-style: none; margin: 0; padding: 8px 0; position: absolute; left: -14px; top: 100%; min-width: 250px; background: var(--white); border: 1px solid var(--line); border-top: 3px solid var(--blue); box-shadow: 0 10px 24px rgba(1,44,100,.12); display: none; }
+  .has-sub:hover .sub, .has-sub:focus-within .sub { display: block; }
+  nav.main .sub a { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 16px; border: 0; text-transform: none; font-weight: 500; font-size: 14px; letter-spacing: 0; }
+  nav.main .sub a:hover { background: var(--wash); color: var(--blue); }
+  nav.main .sub .is-new a { background: var(--wash); font-weight: 700; }
+  .new-tag { font: 700 10px var(--font-body); text-transform: uppercase; letter-spacing: .08em; background: var(--note-bg); color: var(--note-ink); border: 1px solid var(--note-line); padding: 1px 6px; border-radius: 2px; }
+  .notes-off .new-tag { display: none; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 600 14px var(--font-display); text-transform: uppercase; letter-spacing: .04em; text-decoration: none; border-radius: 3px; padding: 11px 22px; border: 2px solid transparent; cursor: pointer; white-space: nowrap; transition: background .15s, color .15s; }
+  .btn-cta { background: var(--blue); color: var(--white); }
+  .btn-cta:hover { background: var(--navy); }
+  .btn-ghost { border-color: var(--white); color: var(--white); }
+  .btn-ghost:hover { background: var(--white); color: var(--navy); }
+  .btn-line { border-color: var(--blue); color: var(--blue); background: transparent; }
+  .btn-line:hover { background: var(--blue); color: var(--white); }
+  .menu-toggle { display: none; }
+
+  /* Placeholder media */
+  .ph { background: repeating-linear-gradient(135deg, #dfe6ee 0 14px, #e8eef4 14px 28px); border: 2px dashed #9fb0c2; display: grid; place-items: center; color: #4b5b6c; font: 600 12px/1.3 var(--font-body); letter-spacing: .05em; text-transform: uppercase; text-align: center; padding: 10px; }
+
+  section { padding-block: 64px; }
+  .band { background: var(--wash); }
+  .sec-head { max-width: 760px; margin-bottom: 36px; }
+  .sec-head.center { text-align: center; margin-inline: auto; }
+  .sec-head h2 { font-size: clamp(26px, 3.4vw, 36px); font-weight: 700; margin-top: 8px; }
+  .sec-head p { color: var(--muted); margin-top: 12px; }
+
+  /* ---------- HOMEPAGE ---------- */
+  .hero { position: relative; color: var(--white); text-align: center; }
+  .hero .bg { position: absolute; inset: 0; background: linear-gradient(rgba(1,44,100,.7), rgba(1,44,100,.7)), repeating-linear-gradient(135deg, #3c5674 0 18px, #456080 18px 36px); }
+  .hero .wrap { position: relative; padding-block: 96px 88px; }
+  .hero h1 { color: var(--white); font-size: clamp(32px, 5vw, 56px); font-weight: 800; }
+  .hero p { font-size: clamp(18px, 2.2vw, 24px); margin-top: 10px; }
+  .hero .btn { margin-top: 28px; }
+
+  .cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: -48px; position: relative; }
+  .cards3 article { background: var(--white); border: 1px solid var(--line); box-shadow: 0 8px 22px rgba(1,44,100,.08); padding: 28px 26px; display: grid; gap: 14px; justify-items: start; min-width: 0; }
+  .cards3 h2 { font-size: 20px; }
+  .cards3 .btn { padding: 8px 16px; font-size: 13px; }
+  .cards-sec { padding-block: 0 56px; }
+
+  /* The two new rectangles */
+  .spot-grid { display: grid; gap: 28px; }
+  .spot-grid[data-layout="side"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .spot-grid[data-layout="stacked"] { grid-template-columns: minmax(0, 1fr); }
+  .rect { container-type: inline-size; min-width: 0; }
+
+  .gr { border: 1px solid var(--line); border-top: 5px solid var(--blue); background: var(--white); padding: 30px 28px; }
+  .gr-body { display: grid; gap: 24px; }
+  .gr h2 { font-size: clamp(22px, 2.6vw, 28px); font-weight: 800; margin-top: 8px; text-transform: uppercase; letter-spacing: .01em; }
+  .gr .lede { margin-top: 12px; font-weight: 500; color: var(--ink); }
+  .video { position: relative; aspect-ratio: 16 / 9; max-width: 100%; background: #0b1f3d; overflow: hidden; display: grid; place-items: center; }
+  .video img { height: 100%; width: auto; object-fit: contain; background: var(--white); }
+  .video .play { position: absolute; inset: 0; margin: auto; width: 72px; height: 50px; border-radius: 12px; background: rgba(1,44,100,.88); display: grid; place-items: center; }
+  .video .play::after { content: ""; border-style: solid; border-width: 11px 0 11px 18px; border-color: transparent transparent transparent var(--white); margin-left: 4px; }
+  .video .vnote { position: absolute; left: 0; right: 0; bottom: 0; background: var(--note-bg); color: var(--note-ink); font: 600 12px/1.4 var(--font-body); padding: 6px 10px; text-align: center; }
+  .topics { display: grid; gap: 18px 24px; }
+  .topics h3, .support h3 { font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+  .topics p, .support p { font-size: 15px; color: var(--muted); margin-top: 6px; }
+  .topics p + p { margin-top: 8px; }
+  .topics > div { border-top: 2px solid var(--blue); padding-top: 12px; min-width: 0; }
+  .support { display: grid; gap: 16px 24px; background: var(--wash); padding: 18px 20px; }
+  .support > div { min-width: 0; }
+  .gr-more { border-top: 1px solid var(--line); padding-top: 18px; font-weight: 500; }
+  .gr-more a { font-weight: 700; }
+  @container (min-width: 560px) {
+    .topics { grid-template-columns: 1fr 1fr; }
+    .topics > div:last-child { grid-column: 1 / -1; }
+    .support { grid-template-columns: 1fr 1fr; }
+  }
+  @container (min-width: 980px) {
+    .gr-body { grid-template-columns: 1fr 1fr; align-items: center; column-gap: 40px; }
+    .gr-body > .topics, .gr-body > .support, .gr-body > .gr-more { grid-column: 1 / -1; }
+    .topics { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .topics > div:last-child { grid-column: auto; }
+  }
+
+  .ind { background: var(--navy); color: #c9d6e6; padding: 30px 28px; }
+  .ind .eyebrow { color: var(--teal); display: flex; align-items: center; gap: 10px; }
+  .ind .eyebrow::before { content: ""; width: 28px; height: 4px; border-radius: 2px; background: var(--teal); }
+  .ind h2 { color: var(--white); font-size: clamp(24px, 2.8vw, 32px); font-weight: 800; margin-top: 10px; }
+  .ind .sub-line { margin-top: 8px; }
+  .tiles { list-style: none; padding: 0; margin-top: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .tiles li { background: var(--white); border-radius: 6px; overflow: hidden; min-width: 0; }
+  .tiles img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .tiles span { display: block; padding: 10px 12px 14px; color: var(--navy); font: 700 14px/1.3 var(--font-display); }
+  .tiles span::before { content: ""; display: block; width: 22px; height: 3px; border-radius: 2px; background: var(--teal); margin-bottom: 8px; }
+  @container (min-width: 720px) { .tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  /* Side by side on desktop: photos grow so the Industries panel fills the same height as the spotlight */
+  @media (min-width: 961px) {
+    .spot-grid[data-layout="side"] .ind { display: flex; flex-direction: column; }
+    .spot-grid[data-layout="side"] .tiles { flex: 1; grid-auto-rows: 1fr; }
+    .spot-grid[data-layout="side"] .tiles li { display: flex; flex-direction: column; }
+    .spot-grid[data-layout="side"] .tiles img { flex: 1; min-height: 140px; aspect-ratio: auto; }
+  }
+
+  /* "We come equipped" grid */
+  .equip-row + .equip-row { margin-top: 28px; }
+  .equip-row h3 { font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); margin-bottom: 12px; }
+  .thumbs { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 12px; }
+  .thumbs a { display: grid; gap: 8px; text-decoration: none; color: var(--navy); font: 600 13px/1.3 var(--font-display); text-align: center; }
+  .thumbs .ph, .thumbs img { aspect-ratio: 1; width: 100%; font-size: 10px; }
+  .thumbs img { object-fit: contain; background: var(--white); border: 1px solid var(--line); }
+  .thumbs .is-new a { color: var(--blue); }
+  .thumbs .is-new img { border: 2px solid var(--blue); }
+  .thumbs .more .ph { background: var(--wash); border-style: solid; border-color: var(--line); color: var(--blue); font-size: 26px; }
+
+  .stub { border: 2px dashed var(--line); padding: 22px 24px; color: var(--muted); display: grid; gap: 6px; }
+  .stub h2 { font-size: 18px; }
+  .stub-note { font-size: 14px; }
+  .stubs { display: grid; gap: 16px; }
+  .cta-band { background: var(--blue); color: var(--white); text-align: center; }
+  .cta-band h2 { color: var(--white); font-size: clamp(22px, 3vw, 30px); }
+  .cta-band p { margin: 12px auto 0; max-width: 640px; color: #e2eefa; }
+  .cta-band .btn { margin-top: 22px; background: var(--white); color: var(--navy); }
+
+  /* ---------- LIFT STATION PAGE ---------- */
+  .crumb { background: var(--blue); color: var(--white); font: 600 13px var(--font-display); text-transform: uppercase; letter-spacing: .06em; }
+  .crumb .wrap { padding-block: 9px; display: flex; flex-wrap: wrap; gap: 4px 10px; }
+  .crumb a { color: #cfe2f5; text-decoration: none; }
+  .ls-hero { background: var(--navy); color: #d3dfec; }
+  .ls-hero .wrap { display: grid; grid-template-columns: 1.2fr .8fr; gap: 48px; align-items: center; padding-block: 64px; }
+  .ls-hero .wrap > * { min-width: 0; }
+  .ls-hero .eyebrow { color: #8cc6ee; }
+  .ls-hero h1 { color: var(--white); font-size: clamp(34px, 5.4vw, 60px); font-weight: 800; text-transform: uppercase; margin-top: 10px; }
+  .ls-hero p { font-size: 18px; margin-top: 16px; max-width: 60ch; }
+  .ls-hero .actions { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin-top: 28px; }
+  .ls-hero .call { color: var(--white); font: 600 16px var(--font-display); }
+  .ls-hero figure { margin: 0; background: var(--white); padding: 18px; }
+  .ls-hero figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; text-align: center; }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .split > * { min-width: 0; }
+  .prose h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 700; margin-top: 8px; }
+  .prose p { color: var(--muted); margin-top: 14px; max-width: 62ch; }
+
+  .rows { display: grid; }
+  .rows > div { display: grid; grid-template-columns: 220px 1fr; gap: 8px 32px; padding-block: 20px; border-top: 1px solid var(--line); }
+  .rows > div:last-child { border-bottom: 1px solid var(--line); }
+  .rows h3 { font-size: 18px; font-weight: 700; }
+  .rows p { color: var(--muted); }
+  .rows p + p { margin-top: 10px; }
+  .rows > div > div { min-width: 0; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 32px; }
+  .pair article { background: var(--white); border: 1px solid var(--line); padding: 24px 26px; min-width: 0; }
+  .pair h3 { font-size: 18px; }
+  .pair p { color: var(--muted); margin-top: 10px; }
+
+  .why3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .why3 article { border: 2px solid var(--blue); padding: 26px 24px; min-width: 0; }
+  .why3 h3 { font-size: 17px; text-transform: uppercase; letter-spacing: .02em; }
+  .why3 p { color: var(--muted); margin-top: 10px; }
+
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .opts article { background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--blue); padding: 24px 26px; min-width: 0; }
+  .opts h3 { font-size: 19px; }
+  .opts .tag { font-weight: 600; color: var(--navy); margin-top: 6px; }
+  .opts p:not(.tag) { color: var(--muted); margin-top: 10px; }
+
+  .checks { list-style: none; padding: 0; display: grid; gap: 10px; margin-top: 16px; }
+  .checks li { position: relative; padding-left: 28px; font-weight: 500; }
+  .checks li::before { content: ""; position: absolute; left: 0; top: .3em; width: 16px; height: 16px; border-radius: 50%; background: var(--blue); }
+  .checks li::after { content: ""; position: absolute; left: 5px; top: calc(.3em + 4px); width: 5px; height: 8px; border: solid var(--white); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .aside-note { margin-top: 16px; font-size: 15px; color: var(--muted); border-left: 3px solid var(--line); padding-left: 14px; }
+  .support-box { background: var(--navy); color: #c9d6e6; padding: 30px 28px; }
+  .support-box h2 { color: var(--white); font-size: 24px; }
+  .support-box p { margin-top: 12px; }
+
+  .faq { max-width: 860px; margin: 0 auto; display: grid; gap: 10px; }
+  .faq details { background: var(--white); border: 1px solid var(--line); }
+  .faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 22px; font: 600 17px/1.35 var(--font-display); color: var(--navy); }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; font-size: 24px; color: var(--blue); line-height: 1; }
+  .faq details[open] summary::after { content: "−"; }
+  .faq details p { padding: 0 22px 20px; color: var(--muted); max-width: 70ch; }
+
+  .closing { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; }
+  .closing > * { min-width: 0; }
+  .quote-box { background: var(--wash); border-top: 5px solid var(--blue); padding: 30px 28px; display: grid; gap: 16px; align-content: start; }
+  .quote-box h3 { font-size: 22px; }
+  .quote-box .btn { justify-self: start; }
+  .contact-list { list-style: none; padding: 0; display: grid; gap: 6px; }
+  .contact-list b { color: var(--navy); }
+
+  footer { background: var(--navy); color: #c3d3e4; font-size: 15px; }
+  footer .wrap { display: grid; grid-template-columns: 1.3fr 1fr 1.2fr; gap: 32px; padding-block: 48px 32px; }
+  footer h2 { color: var(--white); font-size: 16px; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 12px; }
+  footer ul { list-style: none; padding: 0; display: grid; gap: 6px; }
+  footer a { color: var(--white); text-decoration: none; }
+  .copy { border-top: 1px solid rgba(255,255,255,.15); text-align: center; font-size: 13px; padding-block: 14px; }
+
+  @media (max-width: 1100px) {
+    .menu-toggle { display: inline-flex; background: none; border: 1px solid var(--line); padding: 8px 12px; font: 600 13px var(--font-display); color: var(--navy); cursor: pointer; border-radius: 3px; }
+    nav.main { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--white); border-bottom: 1px solid var(--line); max-height: 70vh; overflow-y: auto; }
+    nav.main.open { display: block; }
+    nav.main > ul { flex-direction: column; flex-wrap: nowrap; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px)); }
+    .sub { display: block; position: static; box-shadow: none; border: 0; border-left: 2px solid var(--line); padding: 2px 0; margin: 4px 0 8px 2px; min-width: 0; }
+    .has-sub > a::after { content: ""; }
+  }
+  @media (max-width: 960px) {
+    .spot-grid[data-layout="side"] { grid-template-columns: minmax(0, 1fr); }
+    .split, .closing, .ls-hero .wrap { grid-template-columns: 1fr; }
+    .why3 { grid-template-columns: 1fr; }
+    .ls-hero figure { max-width: 420px; }
+  }
+  @media (max-width: 860px) {
+    header.site .btn-cta { display: none; }
+    .cards3, .opts, .pair { grid-template-columns: 1fr; }
+    .rows > div { grid-template-columns: 1fr; }
+    footer .wrap { grid-template-columns: 1fr; }
+    .topbar .wrap { justify-content: flex-start; }
+  }
+  @media (max-width: 520px) {
+    section { padding-block: 48px; }
+    .gr, .ind { padding: 24px 18px; }
+    .wordmark .lg { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="review">
+  <div class="wrap">
+    <p>Concept mockups by Content Workshop for client review. This is not the live fitzmyer.com site. The video and pump thumbnails are placeholders.</p>
+    <nav class="views" aria-label="Mockup views">
+      <a href="#home-side" data-view="home-side">Homepage: side by side</a>
+      <a href="#home-stacked" data-view="home-stacked">Homepage: stacked</a>
+      <a href="#lift-station" data-view="lift-station">Industrial Lift Station page</a>
+    </nav>
+    <label><input type="checkbox" id="show-notes" checked> Show change notes</label>
+  </div>
+</div>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>315 E. 7th Avenue, Conshohocken, PA 19428</span>
+    <a href="tel:18003657867">1-800-365-7867</a>
+    <a href="mailto:sales@fitzmyer.com">sales@fitzmyer.com</a>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a href="#home-side" class="wordmark" data-home aria-label="Robert J. Fitzmyer Company, Inc. home"><span class="sm">ROBERT J.</span><span class="lg">FITZMYER</span><span class="sm r">COMPANY, INC.</span></a>
+    <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav class="main" id="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="#home-side" data-home id="nav-home">Home</a></li>
+        <li><a href="https://www.fitzmyer.com/about-us/">About Us</a></li>
+        <li><a href="https://www.fitzmyer.com/pump-manufacturers/">Pump Manufacturers</a></li>
+        <li class="has-sub">
+          <a href="https://www.fitzmyer.com/pump-types/" id="nav-types">Pump Types</a>
+          <ul class="sub">
+            <li><a href="https://www.fitzmyer.com/pump-types/process-pumps/">Process Pumps</a></li>
+            <li><a href="https://www.fitzmyer.com/pump-types/water-pumps/">Water Pumps</a></li>
+            <li><a href="https://www.fitzmyer.com/pump-types/rotary-pumps/">Rotary Pumps</a></li>
+            <li><a href="https://www.fitzmyer.com/pump-types/sump-pumps/">Sump Pumps</a></li>
+            <li><a href="https://www.fitzmyer.com/pump-types/high-pressure-pumps/">High Pressure Pumps</a></li>
+            <li><a href="https://www.fitzmyer.com/pump-types/air-diaphragm-pumps/">Air Diaphragm Pumps</a></li>
+            <li><a href="https://www.fitzmyer.com/pump-types/sanitary-pumps/">Sanitary Pumps</a></li>
+            <li><a href="https://www.fitzmyer.com/pump-types/submersible-pumps/">Submersible Pumps</a></li>
+            <li class="is-new"><a href="#lift-station">Industrial Lift Station <span class="new-tag">New</span></a></li>
+          </ul>
+        </li>
+        <li><a href="https://www.fitzmyer.com/contact-us/">Contact Us</a></li>
+      </ul>
+    </nav>
+    <a href="https://www.fitzmyer.com/contact-us/" class="btn btn-cta">Get A Quote</a>
+  </div>
+</header>
+
+<!-- ================= HOMEPAGE ================= -->
+<main id="view-home">
+  <div class="hero">
+    <div class="bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <h1>Welcome to Robert J. Fitzmyer Co., Inc</h1>
+      <p>A Leading Distributor of Pumps and Industrial Equipment</p>
+      <a href="https://www.fitzmyer.com/contact-us/" class="btn btn-ghost">Learn More</a>
+    </div>
+  </div>
+
+  <section class="cards-sec">
+    <div class="wrap">
+      <div class="cards3">
+        <article><h2>Our Company</h2><a href="https://www.fitzmyer.com/about-us/" class="btn btn-line">Read More</a></article>
+        <article><h2>Pump Manufacturers &amp; Types</h2><a href="https://www.fitzmyer.com/pump-manufacturers/" class="btn btn-line">Read More</a></article>
+        <article><h2>Request a Quote</h2><a href="https://www.fitzmyer.com/contact-us/" class="btn btn-line">Read More</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="spot-sec" aria-label="Gorman-Rupp lift stations and industries served">
+    <div class="wrap">
+      <div class="chg-row"><span class="chg"><b>New</b> Replaces the About Us photo and paragraph. The About Us page stays as its own page.</span></div>
+      <div class="spot-grid" id="spot-grid" data-layout="side">
+
+        <article class="rect gr" aria-labelledby="gr-title">
+          <div class="gr-body">
+            <div>
+              <p class="eyebrow">Gorman-Rupp's Premier Product</p>
+              <h2 id="gr-title">Industrial Lift Stations</h2>
+              <p class="lede">For 55 years Gorman-Rupp has manufactured dependable stations. A full line of above-ground packages, custom designed, engineered and assembled, pretested and ready for hookup to power and piping. Configurations meet your requirements.</p>
+            </div>
+            <div class="video" role="img" aria-label="Placeholder for the Gorman-Rupp lift station video">
+              <img src="img/gr-lift-station.jpg" alt="">
+              <span class="play" aria-hidden="true"></span>
+              <span class="vnote">Gorman-Rupp YouTube video goes here. Link to come from Stephen.</span>
+            </div>
+            <div class="topics">
+              <div><h3>Pumps</h3><p>Gorman-Rupp offers a variety of pump types and sizes to choose from, including self-priming, submersible, priming assisted, standard centrifugal or positive displacement.</p></div>
+              <div><h3>Controls</h3><p>The performance of any pumping system is dependent on the reliability and accuracy of the pump controls. Gorman-Rupp offers everything from simple motor starters with circuit breakers to complex motor control centers with variable frequency drives and programmable logic controllers. All controls are available UL and cUL listed.</p></div>
+              <div><h3>Piping &amp; Valves</h3><p>Gorman-Rupp can provide discharge check valves, isolation valves, air release valves and header piping for your package, all sized to meet pump selection capacities and solids-handling capability.</p></div>
+              <div><h3>Testing</h3><p>Every ReliaSource station is rigorously tested using a wide range of testing options based on customer specifications and guided by Hydraulic Institute testing standards. By testing the complete unit under your unique operating requirements, we ensure your equipment performs exactly as it should.</p></div>
+              <div><h3>Optional Equipment</h3><p>Gorman-Rupp offers a variety of enclosures, providing security, easy maintenance and longer life for your pump package. To ensure uninterrupted pumping, an Auto-Start pump package is available.</p><p>A 12V DC level control system uses a standby engine to drive the pump during power outages. When power is restored, electric motor operation resumes.</p></div>
+            </div>
+            <div class="support">
+              <div><h3>Product Support</h3><p>Every pump manufactured by Gorman-Rupp is supported with reference information. Pump operation and maintenance manuals (including parts lists), specification data sheets, performance curves and outline drawings in PDF and CAD formats are available upon request.</p></div>
+              <div><h3>Warranty</h3><p>The warranties on Gorman-Rupp products are some of the best in the industry. Gorman-Rupp has you covered with warranties up to 60 months.</p></div>
+            </div>
+            <p class="gr-more">Planning a new installation, replacing an existing station or evaluating your options? <a href="#lift-station">See the Gorman-Rupp Industrial Lift Station page →</a></p>
+          </div>
+        </article>
+
+        <article class="rect ind" aria-labelledby="ind-title">
+          <p class="eyebrow">Sectors We Serve</p>
+          <h2 id="ind-title">Industries Served</h2>
+          <p class="sub-line">From manufacturing and processing to water, energy and life sciences.</p>
+          <ul class="tiles">
+            <li><img src="img/industry-general-manufacturing.jpg" alt="Large steel pipe section on a factory floor" loading="lazy"><span>General Manufacturing</span></li>
+            <li><img src="img/industry-chemical-processing.jpg" alt="Stainless steel process piping and valves" loading="lazy"><span>Chemical Processing</span></li>
+            <li><img src="img/industry-process-water.jpg" alt="Weathered industrial pump housing" loading="lazy"><span>Process Water Handling</span></li>
+            <li><img src="img/industry-paper-pulp.jpg" alt="Stacks of cardboard and paper" loading="lazy"><span>Paper &amp; Pulp</span></li>
+            <li><img src="img/industry-oil-gas.jpg" alt="Oil refinery towers at dusk" loading="lazy"><span>Petroleum/Oil &amp; Gas</span></li>
+            <li><img src="img/industry-power-utilities.jpg" alt="Power plant cooling towers and transmission lines" loading="lazy"><span>Power &amp; Utilities</span></li>
+            <li><img src="img/industry-food-beverage.jpg" alt="Stainless steel brewing tanks" loading="lazy"><span>Food &amp; Beverage</span></li>
+            <li><img src="img/industry-pharma-biotech.jpg" alt="Scientists working in a laboratory" loading="lazy"><span>Pharmaceuticals/ Bio Tech</span></li>
+            <li><img src="img/industry-clean-water.jpg" alt="Filling a glass of water at a kitchen tap" loading="lazy"><span>Clean Water</span></li>
+            <li><img src="img/industry-wastewater-landfills.jpg" alt="Aerial view of a wastewater treatment plant" loading="lazy"><span>Industrial Wastewater &amp; Landfills</span></li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">What we do</p>
+        <h2>We Come Equipped With All Types of Industrial Pumps</h2>
+        <p>Your one-stop shop for pumps from the industry's largest brands, with storage and delivery handled for you.</p>
+      </div>
+      <div class="equip-row">
+        <h3>Pump Manufacturers</h3>
+        <ul class="thumbs">
+          <li><a href="https://www.fitzmyer.com/pump-manufacturers/ingersoll-rand-aro-pumps/"><span class="ph">Existing thumbnail</span>Ingersoll-Rand/ARO</a></li>
+          <li><a href="https://www.fitzmyer.com/pump-manufacturers/crane-deming-pumps/"><span class="ph">Existing thumbnail</span>Deming</a></li>
+          <li><a href="https://www.fitzmyer.com/pump-manufacturers/gorman-rupp-pumps/"><span class="ph">Existing thumbnail</span>Gorman-Rupp</a></li>
+          <li><a href="https://www.fitzmyer.com/pump-manufacturers/blackmer-pumps-compressors/"><span class="ph">Existing thumbnail</span>Blackmer</a></li>
+          <li><a href="https://www.fitzmyer.com/pump-manufacturers/wanner-hydra-cell-pumps/"><span class="ph">Existing thumbnail</span>Wanner Hydra-Cell</a></li>
+          <li><a href="https://www.fitzmyer.com/pump-manufacturers/dean-pumps/"><span class="ph">Existing thumbnail</span>Dean Pump</a></li>
+          <li><a href="https://www.fitzmyer.com/pump-manufacturers/bjm-submersible-pumps/"><span class="ph">Existing thumbnail</span>BJM Pump</a></li>
+          <li class="more"><a href="https://www.fitzmyer.com/pump-manufacturers/"><span class="ph" aria-hidden="true">→</span>Other Manufacturers</a></li>
+        </ul>
+      </div>
+      <div class="equip-row">
+        <h3>Pump Types</h3>
+        <ul class="thumbs">
+          <li><a href="https://www.fitzmyer.com/pump-types/process-pumps/"><span class="ph">Existing thumbnail</span>Process Pumps</a></li>
+          <li><a href="https://www.fitzmyer.com/pump-types/rotary-pumps/"><span class="ph">Existing thumbnail</span>Rotary Pumps</a></li>
+          <li><a href="https://www.fitzmyer.com/pump-types/air-diaphragm-pumps/"><span class="ph">Existing thumbnail</span>Air Diaphragm Pumps</a></li>
+          <li><a href="https://www.fitzmyer.com/pump-types/water-pumps/"><span class="ph">Existing thumbnail</span>Water Pumps</a></li>
+          <li><a href="https://www.fitzmyer.com/pump-types/sump-pumps/"><span class="ph">Existing thumbnail</span>Sump Pumps</a></li>
+          <li><a href="https://www.fitzmyer.com/pump-types/high-pressure-pumps/"><span class="ph">Existing thumbnail</span>High Pressure Pumps</a></li>
+          <li><a href="https://www.fitzmyer.com/pump-types/submersible-pumps/"><span class="ph">Existing thumbnail</span>Submersible Pumps</a></li>
+          <li class="is-new"><a href="#lift-station"><img src="img/gr-lift-station.jpg" alt="">Industrial Lift Station <span class="new-tag">New</span></a></li>
+          <li class="more"><a href="https://www.fitzmyer.com/pump-types/"><span class="ph" aria-hidden="true">→</span>Other Pump Types</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap stubs">
+      <div class="stub">
+        <h2>Why Robert J. Fitzmyer Co. Is the Finest Industrial Pump Supplier on the East Coast</h2>
+        <p class="stub-note">Unchanged section from the live homepage.</p>
+      </div>
+      <div class="stub">
+        <h2>Testimonials</h2>
+        <p class="stub-note">Unchanged section from the live homepage.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Contact Us Today for a Custom Quote for Your Industrial Pumps</h2>
+      <p>Request a custom quote for pumps, parts, service and assembly.</p>
+      <a href="https://www.fitzmyer.com/contact-us/" class="btn">Contact Us Today</a>
+    </div>
+  </section>
+</main>
+
+<!-- ================= INDUSTRIAL LIFT STATION PAGE ================= -->
+<main id="view-lift" hidden>
+  <div class="crumb"><div class="wrap"><a href="#home-side" data-home>Home</a><span aria-hidden="true">›</span><a href="https://www.fitzmyer.com/pump-types/">Pump Types</a><span aria-hidden="true">›</span><span>Industrial Lift Station</span></div></div>
+
+  <div class="ls-hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Gorman-Rupp's Premier Product</p>
+        <h1>Industrial Lift Stations</h1>
+        <p>For 55 years Gorman-Rupp has manufactured dependable stations. A full line of above-ground packages, custom designed, engineered and assembled, pretested and ready for hookup to power and piping. Configurations meet your requirements.</p>
+        <div class="actions">
+          <a href="#ls-quote" class="btn btn-cta">Request a Lift Station Quote</a>
+          <span class="call">Call 1-800-365-7867</span>
+        </div>
+      </div>
+      <figure>
+        <img src="img/gr-lift-station.jpg" alt="Gorman-Rupp ReliaSource above-ground lift station with its enclosure door open, showing the pump and controls">
+        <figcaption>Gorman-Rupp ReliaSource above-ground station</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap split">
+      <div class="video" role="img" aria-label="Placeholder for the Gorman-Rupp lift station video">
+        <img src="img/gr-lift-station.jpg" alt="">
+        <span class="play" aria-hidden="true"></span>
+        <span class="vnote">Gorman-Rupp YouTube video goes here. Link to come from Stephen.</span>
+      </div>
+      <div class="prose">
+        <p class="eyebrow">The basics</p>
+        <h2>What Is an Industrial Lift Station?</h2>
+        <p>A lift station pumps wastewater from a lower elevation to a higher discharge point when gravity alone cannot move it where it needs to go. Industrial facilities may use lift stations to collect and transfer wastewater to a treatment system, sewer connection or another part of the facility.</p>
+        <p>Selecting a station means looking beyond the pump itself. Flow requirements, discharge pressure, liquid characteristics, site conditions and controls all influence the right system for the job.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Inside the package</p>
+        <h2>What a Gorman-Rupp Station Includes</h2>
+      </div>
+      <div class="rows">
+        <div><h3>Pumps</h3><div><p>Gorman-Rupp offers a variety of pump types and sizes to choose from, including self-priming, submersible, priming assisted, standard centrifugal or positive displacement.</p></div></div>
+        <div><h3>Controls</h3><div><p>The performance of any pumping system is dependent on the reliability and accuracy of the pump controls. Gorman-Rupp offers everything from simple motor starters with circuit breakers to complex motor control centers with variable frequency drives and programmable logic controllers. All controls are available UL and cUL listed.</p></div></div>
+        <div><h3>Piping &amp; Valves</h3><div><p>Gorman-Rupp can provide discharge check valves, isolation valves, air release valves and header piping for your package, all sized to meet pump selection capacities and solids-handling capability.</p></div></div>
+        <div><h3>Testing</h3><div><p>Every ReliaSource station is rigorously tested using a wide range of testing options based on customer specifications and guided by Hydraulic Institute testing standards. By testing the complete unit under your unique operating requirements, we ensure your equipment performs exactly as it should.</p></div></div>
+        <div><h3>Optional Equipment</h3><div><p>Gorman-Rupp offers a variety of enclosures, providing security, easy maintenance and longer life for your pump package. To ensure uninterrupted pumping, an Auto-Start pump package is available.</p><p>A 12V DC level control system uses a standby engine to drive the pump during power outages. When power is restored, electric motor operation resumes.</p></div></div>
+      </div>
+      <div class="pair">
+        <article><h3>Product Support</h3><p>Every pump manufactured by Gorman-Rupp is supported with reference information. Pump operation and maintenance manuals (including parts lists), specification data sheets, performance curves and outline drawings in PDF and CAD formats are available upon request.</p></article>
+        <article><h3>Warranty</h3><p>The warranties on Gorman-Rupp products are some of the best in the industry. Gorman-Rupp has you covered with warranties up to 60 months.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head center"><h2>Why Choose a Packaged Lift Station?</h2></div>
+      <div class="why3">
+        <article><h3>A Complete Pumping Package</h3><p>Pumps, motors, controls, valves and piping are selected to work together, with factory assembly and testing before shipment.</p></article>
+        <article><h3>Configured for Your Application</h3><p>Station options allow the equipment, layout and controls to be matched to your pumping requirements and available space.</p></article>
+        <article><h3>Access for Maintenance</h3><p>Above-ground configurations provide access to pumps and other service components. Enclosure and equipment arrangements vary by station design.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">ReliaSource</p><h2>Explore ReliaSource Lift Station Options</h2></div>
+      <div class="opts">
+        <article><h3>Enclosed Above-Ground Stations</h3><p class="tag">A packaged system with a protective enclosure.</p><p>ReliaSource above-ground stations combine solids-handling pumps and system components within an enclosure. The compact 6x6 station is one option; larger and modular configurations accommodate different equipment arrangements and project requirements.</p></article>
+        <article><h3>Base-Mounted Stations</h3><p class="tag">A coordinated pumping package for your installation.</p><p>Base-mounted systems combine pumps, motors, controls, piping and accessories in a configurable arrangement. They can be considered for new installations or replacement projects where the package must fit an existing layout.</p></article>
+        <article><h3>Submersible Station Solution</h3><p class="tag">Submersible pumping with accessible valves and controls.</p><p>For applications requiring submersible pumps, the ReliaSource Above-Ground Submersible Valve Package places valves and controls in an above-ground enclosure. This arrangement eliminates the need for a separate valve pit and provides access to those components for service.</p></article>
+        <article><h3>Auto-Start Station Options</h3><p class="tag">Plan for pumping during a power outage.</p><p>ReliaSource Auto-Start configurations incorporate an engine backup arrangement to provide pumping capability when utility power is interrupted. Fitzmyer can help review whether this option fits your facility's operating requirements.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="prose">
+        <h2>Built Around Your Facility's Wastewater Needs</h2>
+        <p>A packaged lift station may be appropriate for:</p>
+        <ul class="checks">
+          <li>Collecting wastewater from production or processing areas</li>
+          <li>Transferring wastewater to an on-site treatment system</li>
+          <li>Moving sewage to a higher sewer connection</li>
+          <li>Replacing aging wastewater pumping equipment</li>
+          <li>Supporting a facility expansion or new collection point</li>
+        </ul>
+        <p class="aside-note">Industrial wastewater varies considerably. Temperature, pH, solids, abrasives and other constituents must be reviewed to select suitable materials, seals and equipment.</p>
+      </div>
+      <div class="support-box">
+        <h2>Get Selection and Support from Fitzmyer</h2>
+        <p>Fitzmyer helps customers evaluate pumping requirements, select equipment and plan for ongoing parts and service needs. Based in Conshohocken, Pennsylvania, our team offers pump sizing assistance, troubleshooting, replacement parts and repair services.</p>
+        <p>Tell us about your application, share your existing equipment information or send your project specifications. We'll help you identify the next steps toward a suitable lift station package.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head center"><h2>Common Questions</h2></div>
+      <div class="faq">
+        <details id="faq-solids"><summary>Can a lift station handle solids?</summary><p>Gorman-Rupp offers solids-handling pumps for sewage and wastewater service. The appropriate pump depends on the size, type and concentration of solids, along with the required flow and discharge conditions.</p></details>
+        <details id="faq-replace"><summary>Can you help replace an existing lift station?</summary><p>Yes. Start by sharing the station's manufacturer, model, pump nameplate information, operating conditions and photos. Existing dimensions, piping connections and electrical service will also help determine suitable replacement options.</p></details>
+        <details id="faq-package"><summary>Does a packaged station include everything needed for installation?</summary><p>Package contents depend on the selected configuration. Site work, wet-well provisions, external piping, electrical connections and installation responsibilities should be confirmed during the quotation process.</p></details>
+        <details id="faq-flow"><summary>What if I don't know the required flow or pressure?</summary><p>Contact Fitzmyer with the information you have. Existing pump details, site drawings, operating history and discharge piping information can help establish what additional measurements or engineering review may be needed.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="ls-quote">
+    <div class="wrap closing">
+      <div class="prose">
+        <h2>Let's Find the Right Lift Station for Your Facility</h2>
+        <p>Planning a new installation, replacing an existing station or evaluating your options? Contact Fitzmyer to discuss your application.</p>
+        <p>Helpful information includes:</p>
+        <ul class="checks">
+          <li>Liquid being pumped and any solids present</li>
+          <li>Required flow rate and discharge head, if known</li>
+          <li>Available voltage and electrical phase</li>
+          <li>Site location, available space and existing station details</li>
+          <li>Control, alarm and backup power requirements</li>
+          <li>Project timing, drawings or specifications</li>
+        </ul>
+      </div>
+      <div class="quote-box">
+        <h3>Not sure where to start? Send us what you have.</h3>
+        <a href="https://www.fitzmyer.com/contact-us/" class="btn btn-cta">Request a Lift Station Quote</a>
+        <ul class="contact-list">
+          <li><b>Call</b> 1-800-365-7867</li>
+          <li><b>Email</b> sales@fitzmyer.com</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><a href="#home-side" class="wordmark" data-home aria-label="Robert J. Fitzmyer Company, Inc. home"><span class="sm">ROBERT J.</span><span class="lg">FITZMYER</span><span class="sm r">COMPANY, INC.</span></a></div>
+    <div>
+      <h2>Quick Links</h2>
+      <ul>
+        <li><a href="https://www.fitzmyer.com/about-us/">About Us</a></li>
+        <li><a href="https://www.fitzmyer.com/pump-manufacturers/">Pump Manufacturers</a></li>
+        <li><a href="https://www.fitzmyer.com/pump-types/">Pump Types</a></li>
+        <li><a href="https://www.fitzmyer.com/contact-us/">Contact Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Contact Us</h2>
+      <ul>
+        <li>315 E. 7th Avenue, PO Box 272<br>Conshohocken, PA 19428</li>
+        <li>1-800-365-7867</li>
+        <li>sales@fitzmyer.com</li>
+      </ul>
+    </div>
+  </div>
+  <div class="copy">Copyright 2023 © Robert J. Fitzmyer Co Inc. All rights reserved</div>
+</footer>
+
+<script>
+  const VIEWS = { 'home-side': ['home', 'side'], 'home-stacked': ['home', 'stacked'], 'lift-station': ['lift'] };
+  const homeView = document.getElementById('view-home');
+  const liftView = document.getElementById('view-lift');
+  const spot = document.getElementById('spot-grid');
+  let homeHash = 'home-side';
+
+  const setCurrent = (el, on) => on ? el.setAttribute('aria-current', 'page') : el.removeAttribute('aria-current');
+
+  function route(scroll) {
+    let key = location.hash.slice(1);
+    if (key === 'ls-quote') { key = 'lift-station'; scroll = false; }  // in-page anchor on the lift station page
+    if (!VIEWS[key]) key = 'home-side';
+    const [view, layout] = VIEWS[key];
+    homeView.hidden = view !== 'home';
+    liftView.hidden = view !== 'lift';
+    if (layout) { spot.dataset.layout = layout; homeHash = key; }
+    document.querySelectorAll('[data-home]').forEach(a => a.setAttribute('href', '#' + homeHash));
+    document.querySelectorAll('.views a').forEach(a => setCurrent(a, a.dataset.view === key));
+    setCurrent(document.getElementById('nav-home'), view === 'home');
+    setCurrent(document.getElementById('nav-types'), view === 'lift');
+    nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false');
+    if (scroll) window.scrollTo(0, 0);
+  }
+
+  // Mobile menu
+  const toggle = document.getElementById('menu-toggle');
+  const nav = document.getElementById('main-nav');
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+
+  // Review notes on/off (remembered per viewer)
+  const notes = document.getElementById('show-notes');
+  try { if (localStorage.getItem('fitz-notes') === 'off') notes.checked = false; } catch (e) {}
+  const applyNotes = () => {
+    document.body.classList.toggle('notes-off', !notes.checked);
+    try { localStorage.setItem('fitz-notes', notes.checked ? 'on' : 'off'); } catch (e) {}
+  };
+  notes.addEventListener('change', applyNotes);
+  applyNotes();
+
+  window.addEventListener('hashchange', () => route(true));
+  route(false);
+  if (location.hash === '#ls-quote') document.getElementById('ls-quote').scrollIntoView();
+</script>
+</body>
+</html>
