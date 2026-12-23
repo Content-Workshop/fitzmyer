@@ -219,7 +219,10 @@
   .why .more { display: flex; align-items: center; gap: 6px; margin: 14px 0 0 50px; font: 700 13px/13px var(--f-sys); color: var(--blue); }
 
   /* Testimonials */
-  .testi { background: var(--gray-band); padding-block: 110px; text-align: center; }
+  /* Live site: Slider-img1.jpg, cover, fixed (parallax), under a #F3F4F6 overlay at 75% */
+  .testi { position: relative; isolation: isolate; background: #144AB1 url("img/site/testimonials-bg.jpg") 50% 50% / cover fixed; padding-block: 110px; text-align: center; }
+  .testi::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(243, 244, 246, .75); }
+  @media (hover: none) { .testi { background-attachment: scroll; } }
   .testi .h-big { font-size: 61px; margin-top: 30px; }
   .slider { position: relative; margin-top: 40px; }
   .slide blockquote { margin: 0 auto; max-width: 648px; font: italic 400 20.8px/31.2px var(--f-open); color: #000; }
