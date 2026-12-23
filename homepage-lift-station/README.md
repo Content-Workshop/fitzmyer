@@ -34,6 +34,26 @@ Open `index.html` in a browser. The bar at the top switches between the three vi
 |---|---|
 | Gorman-Rupp YouTube video link (Stephen is sending it) | Homepage spotlight, lift station page |
 
+## Sharper pump thumbnails (recommended upgrade)
+The live homepage's pump thumbnails are about 60–80px images shown at 76px tall, so they look fuzzy, especially on high-resolution screens. The mockup replaces them with 2x versions in `img/site/hd/`, made from larger product photos already in the site's media library (same product where one exists). Upload these to WordPress and swap them into the homepage Image Boxes.
+
+| Card | New image | Source on fitzmyer.com |
+|---|---|---|
+| Ingersoll-Rand/ARO | `ingersoll-rand-aro.png` | ARO-2-1-Ratio-High-Pressure-Pump.png |
+| Deming | `deming.png` (grey backdrop removed) | Deming-End-Suction-Centrifugal-Pump.png (same pump) |
+| Gorman-Rupp | `gorman-rupp.png` | Gorman-Rupp-80-Series-Self-Priming-Centrifugal-Pump.png (same pump) |
+| Blackmer | `blackmer.png` | G-Series-Gear-Pump.png (a different Blackmer pump) |
+| Dean Pump, Process Pumps | `dean.png`, `process-pumps.png` | dean-r4000-heavy.png (same pump) |
+| BJM Pump | `bjm.png` (BJM badge cropped) | BJM-Heavy-Duty-Abrasion-Resistant-Solids-Handling-Pump.png (orange, not the yellow model) |
+| Rotary Pumps | `rotary-pumps.png` | V-Series-Asphalt-Gear-Pump.png (same pump) |
+| Air Diaphragm Pumps | `air-diaphragm-pumps.png` | ARO-Non-Metallic-Diaphragm-Pump.png (same pump) |
+| Water Pumps | `water-pumps.png` | Roth-350-Condensate-Pump.png |
+| Submersible Pumps | `submersible-pumps.png` | Gorman-Rupp-S-Series-Slimline-Submersible-Pump.png |
+| Industrial Lift Station | `lift-station.jpg` | Client Word draft photo |
+| Other Manufacturers / Other Pump Types | Vector icon (inline SVG) | Redrawn from arrow-circle-blue.png |
+
+Unchanged: Wanner Hydra-Cell (its image is already 600px). **Still low resolution:** Sump Pumps and High Pressure Pumps. The site has no larger photo of either, so the client needs to supply one.
+
 ## Building it in Elementor
 - **Two rectangles:** these replace the About Us section. Use an inner section with two columns, or one column for the stacked version, with the same card style as the pump grid (10px radius, #F0F0F0 border).
 - **Video:** a Video widget (YouTube).

@@ -53,7 +53,7 @@
   body { margin: 0; background: var(--white); color: var(--ink); font: 400 16px/1.5 var(--f-sys); }
   img { max-width: 100%; display: block; }
   a { color: var(--btn); text-decoration: none; }
-  h1, h2, h3, h4 { margin: 0; font-weight: 600; text-wrap: balance; }
+  h1, h2, h3, h4 { margin: 0; font-weight: 600; }  /* normal wrapping, as on the live site */
   p { margin: 0; }
   ul { margin: 0; padding: 0; list-style: none; }
   .wrap.wide { max-width: 1172px; }  /* top bar and header run 1140px wide */
@@ -206,6 +206,8 @@
   .col-cards { display: grid; gap: 40px; }
   .pump { display: grid; justify-items: center; align-content: center; gap: 14px; min-height: 182px; padding: 25px 20px; }
   .pump img { height: 76px; width: auto; object-fit: contain; }
+  .pump img { max-width: 140px; }
+  .pump .pump-go { width: 60px; height: 60px; margin-block: 8px; color: var(--blue); }  /* crisp vector of the site's arrow-circle icon */
   .pump h4 { font: 600 24px/1.2 var(--f-mont); color: var(--navy); text-align: center; }
   .pump.is-new { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue), var(--card-shadow); }
   .pump .new-tag { margin-top: -6px; }
@@ -526,28 +528,28 @@
         <div>
           <h3>Pump Manufacturers</h3>
           <div class="col-cards">
-            <a class="card pump" href="https://www.fitzmyer.com/pump-manufacturers/ingersoll-rand-aro-pumps/"><img src="img/site/pump-01-ingersoll-rand.png" alt=""><h4>Ingersoll-Rand/ARO</h4></a>
-            <a class="card pump" href="https://www.fitzmyer.com/pump-manufacturers/crane-deming-pumps/"><img src="img/site/pump-02-deming.png" alt=""><h4>Deming</h4></a>
-            <a class="card pump" href="https://www.fitzmyer.com/pump-manufacturers/gorman-rupp-pumps/"><img src="img/site/pump-03-gorman-rupp.png" alt=""><h4>Gorman-Rupp</h4></a>
-            <a class="card pump" href="https://www.fitzmyer.com/pump-manufacturers/blackmer-pumps-compressors/"><img src="img/site/pump-04-blackmer.png" alt=""><h4>Blackmer</h4></a>
+            <a class="card pump" href="https://www.fitzmyer.com/pump-manufacturers/ingersoll-rand-aro-pumps/"><img src="img/site/hd/ingersoll-rand-aro.png" alt=""><h4>Ingersoll-Rand/ARO</h4></a>
+            <a class="card pump" href="https://www.fitzmyer.com/pump-manufacturers/crane-deming-pumps/"><img src="img/site/hd/deming.png" alt=""><h4>Deming</h4></a>
+            <a class="card pump" href="https://www.fitzmyer.com/pump-manufacturers/gorman-rupp-pumps/"><img src="img/site/hd/gorman-rupp.png" alt=""><h4>Gorman-Rupp</h4></a>
+            <a class="card pump" href="https://www.fitzmyer.com/pump-manufacturers/blackmer-pumps-compressors/"><img src="img/site/hd/blackmer.png" alt=""><h4>Blackmer</h4></a>
             <a class="card pump" href="https://www.fitzmyer.com/pump-manufacturers/wanner-hydra-cell-pumps/"><img src="img/site/Griswold-ANSI-811-pump.jpg" alt=""><h4>Wanner Hydra-Cell</h4></a>
-            <a class="card pump" href="https://www.fitzmyer.com/pump-manufacturers/dean-pumps/"><img src="img/site/pump-06-dean.png" alt=""><h4>Dean Pump</h4></a>
-            <a class="card pump" href="https://www.fitzmyer.com/pump-manufacturers/bjm-submersible-pumps/"><img src="img/site/pump-07-bjm.png" alt=""><h4>BJM Pump</h4></a>
-            <a class="card pump" href="https://www.fitzmyer.com/pump-manufacturers/"><img src="img/site/arrow-circle-blue.png" alt=""><h4>Other Manufacturers</h4></a>
+            <a class="card pump" href="https://www.fitzmyer.com/pump-manufacturers/dean-pumps/"><img src="img/site/hd/dean.png" alt=""><h4>Dean Pump</h4></a>
+            <a class="card pump" href="https://www.fitzmyer.com/pump-manufacturers/bjm-submersible-pumps/"><img src="img/site/hd/bjm.png" alt=""><h4>BJM Pump</h4></a>
+            <a class="card pump" href="https://www.fitzmyer.com/pump-manufacturers/"><svg class="pump-go" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="none" stroke="currentColor" stroke-width="6"/><path d="M24.5 16.5c-.8-.5-1.5 0-1.5.9v25.2c0 .9.7 1.4 1.5.9l18.3-12.6c.7-.5.7-1.3 0-1.8z" fill="currentColor"/></svg><h4>Other Manufacturers</h4></a>
           </div>
         </div>
         <div>
           <h3>Pump Types</h3>
           <div class="col-cards">
-            <a class="card pump" href="https://www.fitzmyer.com/pump-types/process-pumps/"><img src="img/site/process-pump-btn.png" alt=""><h4>Process Pumps</h4></a>
-            <a class="card pump" href="https://www.fitzmyer.com/pump-types/rotary-pumps/"><img src="img/site/pump-type-02-rotary-pump.png" alt=""><h4>Rotary Pumps</h4></a>
-            <a class="card pump" href="https://www.fitzmyer.com/pump-types/air-diaphragm-pumps/"><img src="img/site/pump-type-03-air-diaphragm-pump.png" alt=""><h4>Air Diaphragm Pumps</h4></a>
-            <a class="card pump" href="https://www.fitzmyer.com/pump-types/water-pumps/"><img src="img/site/pump-type-04-water-pump.png" alt=""><h4>Water Pumps</h4></a>
+            <a class="card pump" href="https://www.fitzmyer.com/pump-types/process-pumps/"><img src="img/site/hd/process-pumps.png" alt=""><h4>Process Pumps</h4></a>
+            <a class="card pump" href="https://www.fitzmyer.com/pump-types/rotary-pumps/"><img src="img/site/hd/rotary-pumps.png" alt=""><h4>Rotary Pumps</h4></a>
+            <a class="card pump" href="https://www.fitzmyer.com/pump-types/air-diaphragm-pumps/"><img src="img/site/hd/air-diaphragm-pumps.png" alt=""><h4>Air Diaphragm Pumps</h4></a>
+            <a class="card pump" href="https://www.fitzmyer.com/pump-types/water-pumps/"><img src="img/site/hd/water-pumps.png" alt=""><h4>Water Pumps</h4></a>
             <a class="card pump" href="https://www.fitzmyer.com/pump-types/sump-pumps/"><img src="img/site/pump-type-05-sump-pump.png" alt=""><h4>Sump Pumps</h4></a>
             <a class="card pump" href="https://www.fitzmyer.com/pump-types/high-pressure-pumps/"><img src="img/site/highpressure-pump-btn.png" alt=""><h4>High Pressure Pumps</h4></a>
-            <a class="card pump" href="https://www.fitzmyer.com/pump-types/submersible-pumps/"><img src="img/site/pump-type-07-submersible-pump.png" alt=""><h4>Submersible Pumps</h4></a>
-            <a class="card pump is-new" href="#lift-station"><img src="img/site/lift-station-thumb.jpg" alt=""><h4>Industrial Lift Station</h4><span class="new-tag">New</span></a>
-            <a class="card pump" href="https://www.fitzmyer.com/pump-types/"><img src="img/site/arrow-circle-blue.png" alt=""><h4>Other Pump Types</h4></a>
+            <a class="card pump" href="https://www.fitzmyer.com/pump-types/submersible-pumps/"><img src="img/site/hd/submersible-pumps.png" alt=""><h4>Submersible Pumps</h4></a>
+            <a class="card pump is-new" href="#lift-station"><img src="img/site/hd/lift-station.jpg" alt=""><h4>Industrial Lift Station</h4><span class="new-tag">New</span></a>
+            <a class="card pump" href="https://www.fitzmyer.com/pump-types/"><svg class="pump-go" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="none" stroke="currentColor" stroke-width="6"/><path d="M24.5 16.5c-.8-.5-1.5 0-1.5.9v25.2c0 .9.7 1.4 1.5.9l18.3-12.6c.7-.5.7-1.3 0-1.8z" fill="currentColor"/></svg><h4>Other Pump Types</h4></a>
           </div>
         </div>
       </div>
