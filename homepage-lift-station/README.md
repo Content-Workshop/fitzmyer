@@ -2,7 +2,7 @@
 
 From the 12/22/2026 call with Stephen Fitzmyer Jr. (Christina Rowell, Ryan Payne). The meeting's action item was mockups of two homepage versions (side by side and stacked) and of the new lift station page, sent to Stephen and his uncle for approval. Work is scheduled to start the first week of January.
 
-Open `index.html` in a browser. The bar at the top switches between the three views (`#home-side`, `#home-stacked`, `#lift-station`) and turns the yellow change notes on or off.
+Open `index.html` in a browser. The bar at the top switches between the three views (`#home-side`, `#home-stacked`, `#lift-station`), switches the Industries Served style, and turns the yellow change notes on or off.
 
 ## Sources
 | Content | Source |
@@ -17,6 +17,7 @@ Open `index.html` in a browser. The bar at the top switches between the three vi
    - **Left:** the Gorman-Rupp Industrial Lift Stations spotlight: header, intro copy, the Gorman-Rupp YouTube video in place of the photo, the five bold topics (Pumps, Controls, Piping & Valves, Testing, Optional Equipment), Product Support and Warranty, and a closing line linking to the new page.
    - **Right:** Industries Served, with the 10 sectors and their stock photos.
    - Two layouts to choose from: side by side, or stacked.
+   - Two styles for Industries Served, switched in the review bar: **Site style** (white card, matching the live site's cards) or **Client sheet style** (dark navy `#102C40` with teal `#47D1C3` and Helvetica, matching the client's Industries Served PDF). Either style works with either layout.
 2. **Homepage "We Come Equipped" grid:** an Industrial Lift Station thumbnail is added to the Pump Types row, before "Other Pump Types".
 3. **Pump Types dropdown:** an "Industrial Lift Station" item is added at the end.
 4. **New page:** Industrial Lift Station. It repeats the spotlight content and adds the rest of the Word draft: what a lift station is, why packaged, ReliaSource options, applications, Fitzmyer support, the FAQ and the quote section.

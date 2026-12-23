@@ -74,6 +74,9 @@
   .new-tag { font: 700 10px/1.4 var(--f-sys); text-transform: uppercase; letter-spacing: .08em; background: var(--note-bg); color: var(--note-ink); border: 1px solid var(--note-line); padding: 1px 6px; border-radius: 2px; }
   .notes-off .chg, .notes-off .new-tag { display: none !important; }
   .chg-row { margin-bottom: 18px; }
+  .style-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-weight: 500; }
+  .style-switch button { font: 600 13px var(--f-mont); color: var(--note-ink); border: 1px solid var(--note-line); background: var(--white); padding: 6px 12px; border-radius: 3px; cursor: pointer; white-space: nowrap; }
+  .style-switch button[aria-pressed="true"] { background: var(--note-ink); border-color: var(--note-ink); color: var(--white); }
 
   /* Top bar */
   .topbar { background: var(--topbar); }
@@ -178,6 +181,16 @@
   .tiles span { display: block; padding: 12px 14px 16px; color: var(--navy); font: 600 15px/1.3 var(--f-mont); }
   .tiles span::before { content: ""; display: block; width: 24px; height: 3px; background: var(--blue); margin-bottom: 9px; }
   @container (min-width: 720px) { .tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  /* Industries Served, client-sheet style (from the client's "Industries Served" PDF) */
+  .ind.sheet { --sheet: #102C40; --teal: #47D1C3; --f-helv: "Helvetica Neue", Helvetica, Arial, sans-serif; background: var(--sheet); border-color: var(--sheet); box-shadow: none; }
+  .ind.sheet .eyebrow { font: 700 13px/1 var(--f-helv); color: var(--teal); text-transform: uppercase; letter-spacing: .03em; gap: 12px; }
+  .ind.sheet .eyebrow::before { display: block; content: ""; width: 32px; height: 5px; border-radius: 3px; background: var(--teal); }
+  .ind.sheet .eyebrow::after { display: none; }
+  .ind.sheet .h-rect { font: 700 40px/1.1 var(--f-helv); color: var(--white); letter-spacing: 0; text-transform: none; }
+  .ind.sheet .lede { font: 400 17px/1.5 var(--f-helv); color: #B9C8D8; }
+  .ind.sheet .tiles li { border: 0; border-radius: 6px; box-shadow: none; }
+  .ind.sheet .tiles span { font: 700 14px/1.3 var(--f-helv); color: var(--sheet); }
+  .ind.sheet .tiles span::before { background: var(--teal); width: 22px; }
   @media (min-width: 1025px) {
     .spot-grid[data-layout="side"] .ind { display: flex; flex-direction: column; }
     .spot-grid[data-layout="side"] .tiles { flex: 1; grid-auto-rows: 1fr; }
@@ -357,6 +370,10 @@
       <a href="#home-stacked" data-view="home-stacked">Homepage: stacked</a>
       <a href="#lift-station" data-view="lift-station">Industrial Lift Station page</a>
     </nav>
+    <div class="style-switch" id="style-switch" role="group" aria-label="Industries Served style">Industries Served:
+      <button type="button" data-style="site" aria-pressed="true">Site style</button>
+      <button type="button" data-style="sheet" aria-pressed="false">Client sheet style</button>
+    </div>
     <label><input type="checkbox" id="show-notes" checked> Show change notes</label>
   </div>
 </div>
@@ -476,7 +493,7 @@
           </div>
         </article>
 
-        <article class="rect card ind" aria-labelledby="ind-title">
+        <article class="rect card ind" id="ind-card" aria-labelledby="ind-title">
           <p class="eyebrow left">Sectors We Serve</p>
           <h2 class="h-rect" id="ind-title">Industries Served</h2>
           <p class="lede">From manufacturing and processing to water, energy and life sciences.</p>
@@ -748,6 +765,7 @@
   const spot = document.getElementById('spot-grid');
   const toggle = document.getElementById('menu-toggle');
   const nav = document.getElementById('main-nav');
+  const styleSwitch = document.getElementById('style-switch');
   let homeHash = 'home-side';
   const setCurrent = (el, on) => on ? el.setAttribute('aria-current', 'page') : el.removeAttribute('aria-current');
 
@@ -758,6 +776,7 @@
     const [view, layout] = VIEWS[key];
     homeView.hidden = view !== 'home';
     liftView.hidden = view !== 'lift';
+    styleSwitch.hidden = view !== 'home';
     if (layout) { spot.dataset.layout = layout; homeHash = key; }
     document.querySelectorAll('[data-home]').forEach(a => a.setAttribute('href', '#' + homeHash));
     document.querySelectorAll('.views a').forEach(a => setCurrent(a, a.dataset.view === key));
@@ -784,6 +803,16 @@
   document.getElementById('t-prev').addEventListener('click', () => show(cur - 1));
   document.getElementById('t-next').addEventListener('click', () => show(cur + 1));
   dots.forEach((d, i) => d.addEventListener('click', () => show(i)));
+
+  // Industries Served style: live-site cards or the client's sheet design (remembered per viewer)
+  const indCard = document.getElementById('ind-card');
+  function setStyle(style) {
+    indCard.classList.toggle('sheet', style === 'sheet');
+    styleSwitch.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.style === style));
+    try { localStorage.setItem('fitz-ind-style', style); } catch (e) {}
+  }
+  styleSwitch.querySelectorAll('button').forEach(b => b.addEventListener('click', () => setStyle(b.dataset.style)));
+  try { if (localStorage.getItem('fitz-ind-style') === 'sheet') setStyle('sheet'); } catch (e) {}
 
   // Review notes on/off (remembered per viewer)
   const notes = document.getElementById('show-notes');
