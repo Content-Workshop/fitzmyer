@@ -7,7 +7,7 @@ Open `index.html` in a browser. The bar at the top switches between the three vi
 ## Sources
 | Content | Source |
 |---|---|
-| Gorman-Rupp spotlight and all lift station page copy | Client Word draft "GR Lift Station - Pump Manufacturers Draft 1" (used as written, with light punctuation cleanup) |
+| Gorman-Rupp spotlight and all lift station page copy | Client Word draft "GR Lift Station - Pump Manufacturers Draft 1" (the lift station page matches the draft word for word, including capitalization, punctuation and curly apostrophes; the only additions are the page title banner and layout. Draft items written as "Label: description" show the label as a heading, colon kept) |
 | Station photo (`img/gr-lift-station.jpg`) | Same Word draft |
 | Industries Served (10 sectors, photos, heading and subline) | Client sheet "Industries Served" (PDF); photos in `img/industry-*.jpg` |
 | Header, hero, cards, pump grid, testimonials, contact section, footer | Live fitzmyer.com, rebuilt to match: fonts, colors, sizes and spacing measured from the live page on 12/23/2026. Images in `img/site/` (logo, hero photos, pump thumbnails) are the live site's own files. Icons are Font Awesome 5.15.3, as on the live site. |
@@ -27,7 +27,7 @@ Open `index.html` in a browser. The bar at the top switches between the three vi
 - **"Quote product spotlight":** we read Stephen's "get rid of the quote… product spotlight" as dropping the `"PRODUCT SPOTLIGHT"` label at the top of his Word draft. The live homepage has no spotlight section.
 - **Dropdown label:** "Industrial Lift Station", as agreed; the team can change the wording later. Its position, last in the list, is our choice.
 - **Quote buttons:** these link to the live Contact Us page, which is where every quote link on the site goes today.
-- **Headings we added:** "Inside the package / What a Gorman-Rupp Station Includes" and the small eyebrow labels are ours, not the client's.
+- **Headings we added:** none on the lift station page. The homepage spotlight's "Gorman-Rupp" eyebrow and its closing link text ("See the Gorman-Rupp Industrial Lift Station page") are ours; the draft says "Click here to go to the Gorman-Rupp Industrial Lift Station Product Page".
 
 ## Placeholders to replace
 | Item | Where |
