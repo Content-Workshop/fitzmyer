@@ -27,7 +27,7 @@ Open `index.html` in a browser. The bar at the top switches between the three vi
 - **"Quote product spotlight":** we read Stephen's "get rid of the quote… product spotlight" as dropping the `"PRODUCT SPOTLIGHT"` label at the top of his Word draft. The live homepage has no spotlight section.
 - **Dropdown label:** "Industrial Lift Station", as agreed; the team can change the wording later. Its position, last in the list, is our choice.
 - **Quote buttons:** these link to the live Contact Us page, which is where every quote link on the site goes today.
-- **Headings we added:** none on the lift station page. The homepage spotlight's "Gorman-Rupp" eyebrow and its closing link text ("See the Gorman-Rupp Industrial Lift Station page") are ours; the draft says "Click here to go to the Gorman-Rupp Industrial Lift Station Product Page".
+- **Headings we added:** none. The homepage spotlight and the lift station page both match the draft word for word (apart from the "PRODUCT SPOTLIGHT" label Stephen asked to remove).
 
 ## Placeholders to replace
 | Item | Where |
